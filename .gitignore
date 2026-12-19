@@ -1,0 +1,12 @@
+.DS_Store
+*.app/
+*.zip
+.env*
+*.key
+*.p12
+*.pem
+*.log
+.build/
+Results/
+*.pdf
+.build-check
