@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Folio app icon, 16 and 32 px master">
+  <title>Folio app icon, 16 and 32 px master</title>
+  <desc>Leaf edges sit on a 64-unit grid, one pixel at 16 px. No shadows or rim.</desc>
+  <defs>
+    <linearGradient id="ground" x1="0" y1="64" x2="0" y2="960" gradientUnits="userSpaceOnUse"><stop stop-color="#238473"/><stop offset="1" stop-color="#083F39"/></linearGradient>
+  </defs>
+  <path id="tile-ground" d="M372.18 64H651.82C740.56 64 784.93 64 832.69 79.1C884.84 98.08 925.92 139.16 944.9 191.31C960 239.07 960 283.44 960 372.18V651.82C960 740.56 960 784.93 944.9 832.69C925.92 884.84 884.84 925.92 832.69 944.9C784.93 960 740.56 960 651.82 960H372.18C283.44 960 239.07 960 191.31 944.9C139.16 925.92 98.08 884.84 79.1 832.69C64 784.93 64 740.56 64 651.82V372.18C64 283.44 64 239.07 79.1 191.31C98.08 139.16 139.16 98.08 191.31 79.1C239.07 64 283.44 64 372.18 64Z" fill="url(#ground)"/>
+  <path id="source-leaf" d="M360 256H664A40 40 0 0 1 704 296V728A40 40 0 0 1 664 768H360A40 40 0 0 1 320 728V296A40 40 0 0 1 360 256Z" fill="#4B9C87"/>
+  <rect id="evidence" x="448" y="384" width="256" height="128" fill="#FFB938"/>
+  <path id="cut-leaf" d="M360 256H664A40 40 0 0 1 704 296V384H512A64 64 0 0 0 512 512H704V640H480A32 32 0 0 0 448 672V768H360A40 40 0 0 1 320 728V296A40 40 0 0 1 360 256Z" fill="#FFFFFF"/>
+</svg>

@@ -7,7 +7,7 @@
 
 ## A small reader for long papers
 
-The v0.3.0 download is about 1.3 MiB. The app uses Swift, AppKit, SwiftUI and PDFKit. It needs no browser runtime or local language model. Reading, search and markup work offline without an account.
+The v0.3.1 download is about 0.83 MiB. The app uses Swift, AppKit, SwiftUI and PDFKit. It needs no browser runtime or local language model. Reading, search and markup work offline without an account.
 
 Open a paper, pinch to zoom, or Option-drag to select one column. Highlight a passage in one of four colors. Put a note directly on the page. The toolbar stays out of the text, and the app remembers where you stopped.
 
@@ -72,3 +72,15 @@ swiftc -whole-module-optimization Sources/Evidence.swift Tests/Verify.swift -o .
 ```
 
 [Report an issue](https://github.com/ChrisZhangWG/Folio/issues) with the macOS version and steps to reproduce. Please remove API keys and private document content first.
+
+### Rebuild the app icon
+
+The icon is based on the SVG masters in `Assets`. To regenerate `Assets/Folio.icns` on macOS, run the following from the repository root.
+
+```sh
+mkdir -p /tmp/Folio.iconset
+swift Assets/Icon.swift Assets /tmp/Folio.iconset
+iconutil -c icns /tmp/Folio.iconset -o Assets/Folio.icns
+```
+
+The 16 and 32 pixel images use the simplified small-size master. Larger images use the full icon.
