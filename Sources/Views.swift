@@ -46,7 +46,7 @@ struct Inspector:View {
     @FocusState var active:Bool
     @State var key=""
     var title:String{
-        switch panel{case .ask:return "Chat";case .outline:return "Contents";case .notes:return "Notes";case .search:return "Find";case .settings:return "DeepSeek"}
+        switch panel{case .review:return "Agent Markup";case .ask:return "Chat";case .outline:return "Contents";case .notes:return "Notes";case .search:return "Find";case .settings:return "DeepSeek"}
     }
     var body:some View{
         VStack(alignment:.leading,spacing:12){
@@ -64,6 +64,7 @@ struct Inspector:View {
             switch panel{
             case .ask:ChatView(b:b)
             case .settings:settings
+            case .review:AgentReview(b:b)
             case .notes:notes
             case .outline:contents
             case .search:search
@@ -93,6 +94,7 @@ struct Inspector:View {
         Button("Back to Chat"){b.openPanel(.ask)}
     }
     @ViewBuilder var notes:some View{
+        Button("Review Agent Markup…"){b.reviewAgent()}
         focus
         TextField("Write a note about your selection…",text:$b.note,axis:.vertical).lineLimit(2...6).focused($active)
         HStack{Button("Save Note"){b.mark(b.focus,b.note)}.disabled(b.focus.isEmpty)
@@ -109,7 +111,7 @@ struct Inspector:View {
                 Divider()
             }
             ForEach(b.record.marks){m in
-                HStack{Button(m.parts.first?.ref ?? "…"){b.reveal(m.parts)};Spacer();tool("trash","Delete Note"){b.remove(m)}}
+                HStack{Button(m.parts.first?.ref ?? "…"){b.reveal(m.parts)}; Image(systemName:m.underline == true ? "underline":"highlighter").foregroundStyle(Color(nsColor:(m.tint ?? .yellow).color));Spacer();tool("trash","Delete Note"){b.remove(m)}}
                 Text(m.note).textSelection(.enabled)
                 ForEach(m.parts.indices,id:\.self){i in Reference(b:b,a:m.parts[i])}
                 Divider()

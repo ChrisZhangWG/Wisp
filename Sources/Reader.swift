@@ -82,7 +82,7 @@ struct Reader:View {
     }
     @ViewBuilder func markup(_ width:CGFloat)->some View{
         HStack(spacing:0){
-            BarAction(icon:"highlighter",label:"Highlight",hint:"Highlight Selection or Start Highlighting  ⌘K",selected:b.mode == .highlight,showLabel:width>=980,swatch:b.tint.color){b.highlight()}
+            BarAction(icon:"highlighter",label:"Highlight",hint:"Highlight Selection or Start Highlighting  ⌘K",selected:b.mode == .highlight,showLabel:width>=1080,swatch:b.tint.color){b.highlight()}
             Menu{
                 ForEach(Tint.allCases,id:\.self){color in
                     Button{b.tint=color}label:{
@@ -90,11 +90,12 @@ struct Reader:View {
                     }
                 }
             }label:{Image(systemName:"chevron.down").font(.system(size:10)).frame(width:15,height:25)}
-            .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().help("Highlight Color")
+            .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize().help("Highlight and Underline Color")
         }
-        BarAction(icon:"textbox",label:"Add Text",hint:"Click on the Page to Add Text  ⌘T",selected:b.mode == .text,showLabel:width>=980){b.changeTool(.text)}
-        BarAction(icon:"note.text",label:"Notes",hint:"Notes  ⌘M",selected:b.panel == .notes,showLabel:width>=1100){b.toggle(.notes)}
+        BarAction(icon:"underline",label:"Underline",hint:"Underline Selection or Start Underlining  ⌘U",selected:b.mode == .underline,showLabel:width>=1080){b.highlight(.underline)}
+        BarAction(icon:"textbox",label:"Add Text",hint:"Click on the Page to Add Text  ⌘T",selected:b.mode == .text,showLabel:width>=1080){b.changeTool(.text)}
+        BarAction(icon:"note.text",label:"Notes",hint:"Notes  ⌘M",selected:b.panel == .notes,showLabel:width>=1220){b.toggle(.notes)}
         BarAction(icon:"quote.opening",label:"Copy Citation",hint:"Copy Selection with Page Number"){b.copyCitation()}.disabled(b.pdf.currentSelection?.string?.isEmpty != false)
-        BarAction(icon:"textformat",label:"Fonts",hint:"Reading Fonts  ⌘,"){app.fonts()}
+        if width>=850 { BarAction(icon:"textformat",label:"Fonts",hint:"Reading Fonts  ⌘,"){app.fonts()} }
     }
 }

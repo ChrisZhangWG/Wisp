@@ -1,19 +1,32 @@
 <p align="center"><img src="docs/images/icon.png" width="94" alt="Folio app icon"></p>
 <h1 align="center">Folio</h1>
-<p align="center">A lightweight PDF reader for Mac. Ask a question and jump straight to the evidence.</p>
-<p align="center"><a href="https://github.com/ChrisZhangWG/Folio/releases/latest">Download for Apple silicon</a> · <a href="#ask-across-pages">AI chat</a> · <a href="#connect-deepseek">Connect your key</a> · <a href="#build-from-source">Build from source</a></p>
+<h3 align="center">A lightweight PDF reader for people and their AI agents.</h3>
+<p align="center">894 KiB download · 0.82 s to first page¹ · 3 markup tools · 10 agent tools</p>
+<p align="center"><a href="https://github.com/ChrisZhangWG/Folio/releases/download/v0.4.0/Folio-0.4.0-arm64.zip">Download for Apple silicon</a> · <a href="docs/agents.md">CLI &amp; MCP</a> · <a href="#ask-across-pages">AI chat</a> · <a href="docs/benchmarks.md">Measurements</a></p>
 
-![Two selections with separate comments in Folio](docs/images/comments.jpg)
+![Review three suggested changes next to the paper](docs/images/review.jpg)
 
-## A small reader for long papers
+¹ Median time from launch request to a screenshot showing the first page of the 12-page ResNet paper. Six new processes on an M1 MacBook Air. [Raw timings and reproduction steps](docs/benchmarks.md).
 
-The v0.3.1 download is about 0.83 MiB. The app uses Swift, AppKit, SwiftUI and PDFKit. It needs no browser runtime or local language model. Reading, search and markup work offline without an account.
+## Read on your Mac
 
-Open a paper, pinch to zoom, or Option-drag to select one column. Highlight a passage in one of four colors. Put a note directly on the page. The toolbar stays out of the text, and the app remembers where you stopped.
+Folio uses Swift, AppKit, SwiftUI and PDFKit. Read, search and mark up papers offline. No account, browser runtime or background service is required.
 
-![Folio with the chat panel closed](docs/images/reading.jpg)
+Pinch to zoom. Option-drag to select one column. Three tools sit above the page — Highlight, Underline and Add Text. Select a sentence first, or choose a tool and mark multiple passages. Esc returns to reading. Drag a text note to move it. Your PDF stays untouched.
+
+![The same page after applying a highlight, an underline and a text note](docs/images/markup.jpg)
+
+## Give your agent one paper
+
+Ask your agent to find a claim, check the quote and suggest an underline. Inspect each passage in Folio, discard individual suggestions and apply the rest together. One ⌘Z undoes the batch.
+
+The same executable provides 10 tools over CLI and MCP. Local quote verification took 98.1 ms including CLI startup and exit on the sample above (median of seven runs). An agent can read the designated document and its Folio notes. Your agent provider may receive that text. [Connect a client and see all tools](docs/agents.md).
+
+![Reading with the sidebar closed](docs/images/reading.jpg)
 
 ## Ask across pages
+
+![Two selections with separate comments](docs/images/comments.jpg)
 
 Suppose the abstract reports 3.57% and a later section reports 4.49%. Can you actually compare them?
 
@@ -48,6 +61,7 @@ Open **Ask → Settings** and enter your own [DeepSeek API key](https://platform
 | Action | Shortcut | Action | Shortcut |
 | --- | --- | --- | --- |
 | Open | ⌘O | Find | ⌘F |
+| Underline | ⌘U | Undo / Redo | ⌘Z / ⇧⌘Z |
 | Highlight | ⌘K | Add text | ⌘T |
 | Ask | ⌘J | Back | ⌘[ |
 | Notes | ⌘M | Fonts | ⌘, |

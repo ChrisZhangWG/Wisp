@@ -7,7 +7,7 @@ struct Welcome:View{
         VStack(alignment:.leading,spacing:20){
             Image(systemName:"book.pages").font(.system(size:44)).foregroundStyle(jade)
             Text("Folio").font(type.ui(52,true))
-            Text("Read closely. Check the source.").font(type.ui(20))
+            Text("A lightweight PDF reader for people and their AI agents.").font(type.ui(20))
             HStack(spacing:14){
                 Button("Open PDF   ⌘O"){app.choose()}.buttonStyle(.borderedProminent).tint(jade)
 
@@ -34,11 +34,11 @@ class Delegate:NSObject,NSApplicationDelegate,NSWindowDelegate {
         add(a,"Reading Fonts…",",","command:");add(a,"DeepSeek Settings","","command:");add(a,"Hide Folio","h","hide:");add(a,"Quit Folio","q","terminate:")
         let f=menu("File");add(f,"Open…","o","command:");add(f,"Close Tab","w","performClose:")
         let e=menu("Edit")
-        for (n,k,s) in [("Undo","z","undo:"),("Cut","x","cut:"),("Copy","c","copy:"),("Paste","v","paste:"),("Select All","a","selectAll:")]{add(e,n,k,s)}
+        for (n,k,s) in [("Undo","z","undo:"),("Redo","Z","redo:"),("Cut","x","cut:"),("Copy","c","copy:"),("Paste","v","paste:"),("Select All","a","selectAll:")]{add(e,n,k,s)}
         let v=menu("View")
         for (n,k) in [("Find","f"),("Contents","d"),("Ask","j"),("Back","["),("Zoom In","="),("Zoom Out","-"),("Fit Width","0"),("Previous Page","↑"),("Next Page","↓")]{add(v,n,k,"command:")}
         let markup=menu("Markup")
-        for (n,k) in [("Highlight","k"),("Add Text","t"),("Notes","m"),("Copy Citation","")]{add(markup,n,k,"command:")}
+        for (n,k) in [("Highlight","k"),("Underline","u"),("Review Agent Markup…",""),("Add Text","t"),("Notes","m"),("Copy Citation","")]{add(markup,n,k,"command:")}
         let w=menu("Window");add(w,"Minimize","","performMiniaturize:");add(w,"Next Tab","}","selectNextTab:");add(w,"Previous Tab","{","selectPreviousTab:")
         NSApp.windowsMenu=w;NSApp.mainMenu=bar
     }
@@ -51,6 +51,8 @@ class Delegate:NSObject,NSApplicationDelegate,NSWindowDelegate {
         case "Contents":b.openPanel(.outline)
         case "Ask":b.ask()
         case "Highlight":b.highlight()
+        case "Underline":b.highlight(.underline)
+        case "Review Agent Markup…":b.reviewAgent()
         case "Add Text":b.changeTool(.text)
         case "Copy Citation":b.copyCitation()
         case "Notes":b.openPanel(.notes)
@@ -119,6 +121,7 @@ class Delegate:NSObject,NSApplicationDelegate,NSWindowDelegate {
         runChecks(b)
         #endif
     }
+    func windowWillReturnUndoManager(_ window:NSWindow)->UndoManager? {books[window]?.edits}
     func windowWillClose(_ n:Notification){
         guard let w=n.object as? NSWindow else{return}
         if w===welcome{welcome=nil};if w===fontWindow{fontWindow=nil}
@@ -127,6 +130,9 @@ class Delegate:NSObject,NSApplicationDelegate,NSWindowDelegate {
     }
     func applicationShouldTerminate(_ sender:NSApplication)->NSApplication.TerminateReply{for b in books.values{b.remember()};return .terminateNow}
     func applicationWillTerminate(_ n:Notification){for b in books.values{b.close()}}
+}
+if let arg=CommandLine.arguments.dropFirst().first, ["--cli","--mcp","--help"].contains(arg) {
+    AgentSession.run(arg)
 }
 let app=Delegate()
 let application=NSApplication.shared

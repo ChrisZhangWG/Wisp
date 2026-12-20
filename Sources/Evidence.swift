@@ -31,7 +31,7 @@ struct PageText:Identifiable,Codable {
 }
 
 struct Mark:Codable,Identifiable {
-    var id=UUID(); var parts:[Passage]; var note:String; var tint:Tint?=nil
+    var id=UUID(); var parts:[Passage]; var note:String; var tint:Tint?=nil; var underline:Bool?=nil
 }
 struct Spot:Codable {var page:Int, point:CGPoint, scale:CGFloat, fit:Bool}
 struct Record:Codable {

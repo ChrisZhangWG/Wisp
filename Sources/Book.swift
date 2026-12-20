@@ -4,7 +4,7 @@ import PDFKit
 let testing=ProcessInfo.processInfo.environment["FOLIO_TEST"]
 let jade=Color(red:0.06,green:0.42,blue:0.37)
 func clean(_ s:String)->String{s.split(whereSeparator:{$0.isWhitespace}).joined(separator:" ")}
-enum Panel {case ask,search,outline,notes,settings}
+enum Panel {case review,ask,search,outline,notes,settings}
 func clipboard(_ str:String){
     NSPasteboard.general.clearContents();NSPasteboard.general.setString(str,forType:.string)
 }
@@ -28,7 +28,7 @@ final class PaperView:PDFView {
         let menu=super.menu(for:event) ?? NSMenu()
         guard let b=book,!pieces(currentSelection,b.doc).isEmpty else{return menu}
         if !menu.items.isEmpty{menu.addItem(.separator())}
-        for title in ["Highlight","Copy Citation","Add Comment to Chat","Ask"] + (app.chatTarget != nil && app.chatTarget !== b ? ["Add to Other Chat"] : []) {
+        for title in ["Highlight","Underline","Copy Citation","Add Comment to Chat","Ask"] + (app.chatTarget != nil && app.chatTarget !== b ? ["Add to Other Chat"] : []) {
             let item=menu.addItem(withTitle:title,action:#selector(contextAction(_:)),keyEquivalent:"")
             item.target=self
         }
@@ -37,6 +37,7 @@ final class PaperView:PDFView {
     @objc private func contextAction(_ item:NSMenuItem){
         switch item.title{
         case "Highlight":book?.highlight()
+        case "Underline":book?.highlight(.underline)
         case "Copy Citation":book?.copyCitation()
         case "Add to Other Chat":
             if let b=book,let target=app.chatTarget{target.attachSelection(from:b);target.window?.makeKeyAndOrderFront(nil)}
@@ -71,13 +72,31 @@ final class Book:ObservableObject {
     @Published var query=""; @Published var results=[Passage](); @Published var outline=[(String,PDFDestination)](); @Published var note=""; @Published var trail=[Spot]()
     var inFlight:Request?
     @Published var retry:Request?
+    @Published var proposals=[Suggestion]()
     @Published var clips=[Clip]()
     @Published var history=true
     @Published var reviewing:Request?
     @Published var preparing=false
     @Published var focusClip:UUID?
     @Published var focusMessage=UUID()
-    @Published var tint:Tint = .yellow
+    @Published var tint:Tint = Tint(rawValue:UserDefaults.standard.string(forKey:"markupColor") ?? "") ?? .yellow {
+        didSet {if testing == nil {UserDefaults.standard.set(tint.rawValue,forKey:"markupColor")}}
+    }
+    let edits=UndoManager()
+    func checkpointMarkup(_ old:Record?=nil){
+        let before=old ?? record
+        edits.registerUndo(withTarget:self){book in
+            book.checkpointMarkup()
+            for h in book.rendered.values.joined(){h.page?.removeAnnotation(h)}
+            book.rendered.removeAll()
+            for f in book.fields.values{f.removeFromSuperview()}
+            book.fields.removeAll()
+            book.record.marks=before.marks; book.record.boxes=before.boxes
+            for mark in before.marks {book.paint(mark)}
+            book.layoutText();book.save()
+        }
+        edits.setActionName("Markup")
+    }
     var fields=[UUID:PageField]()
     var placing=false
     let textRenderer=TextRenderer()
@@ -85,7 +104,7 @@ final class Book:ObservableObject {
     var rendered=[UUID:[PDFAnnotation]](),job:Task<Void,Never>?,scan:Task<Void,Never>?
     var scroll:NSScrollView?{pdf.documentView?.enclosingScrollView}
     init(_ u:URL,_ d:PDFDocument){
-        url=u;doc=d
+        url=u;doc=d;edits.levelsOfUndo=40
         let dir=testing.map{URL(fileURLWithPath:$0)} ?? FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0].appendingPathComponent("Folio/Books")
         try? FileManager.default.createDirectory(at:dir,withIntermediateDirectories:true)
         file=dir.appendingPathComponent(digest(u.standardizedFileURL.path)+".json")
@@ -226,19 +245,22 @@ final class Book:ObservableObject {
             guard let s=a.select(doc),let p=s.pages.first else{status="Some annotations could not be restored.";continue}
             for line in s.selectionsByLine(){
                 let b=line.bounds(for:p)
-                let h=PDFAnnotation(bounds:b,forType:.highlight,withProperties:nil)
-                h.color=(m.tint ?? .yellow).color.withAlphaComponent(0.52);if !m.note.isEmpty{h.contents=m.note}
+                let h=PDFAnnotation(bounds:b,forType:m.underline == true ? .underline:.highlight,withProperties:nil)
+                let color=(m.tint ?? .yellow).color
+                h.color=m.underline == true ? (color.blended(withFraction:0.24,of:.black) ?? color):color.withAlphaComponent(0.52);if !m.note.isEmpty{h.contents=m.note}
                 p.addAnnotation(h);ink.append(h)
             }
         }
         rendered[m.id]=ink
     }
-    func mark(_ parts:[Passage],_ text:String){
+    func mark(_ parts:[Passage],_ text:String,underline:Bool=false){
         guard !parts.isEmpty else{status="Select text or a verified quote first.";return}
-        let m=Mark(parts:parts,note:text,tint:tint)
+        checkpointMarkup()
+        let m=Mark(parts:parts,note:text,tint:tint,underline:underline)
         record.marks.insert(m,at:0);paint(m);pdf.clearSelection();focus=[];if text==note{note=""};status="Saved on this Mac";save()
     }
     func remove(_ m:Mark){
+        checkpointMarkup()
         for h in rendered.removeValue(forKey:m.id) ?? []{h.page?.removeAnnotation(h)}
         record.marks.removeAll{$0.id==m.id};save()
     }

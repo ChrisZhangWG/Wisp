@@ -1,6 +1,6 @@
 import PDFKit
 
-enum MarkupMode { case read, highlight, text }
+enum MarkupMode { case read, highlight, underline, text }
 extension Book {
     var boxes:[PageText]{record.boxes ?? []}
     func changeTool(_ next:MarkupMode){
@@ -9,15 +9,15 @@ extension Book {
         pdf.window?.invalidateCursorRects(for:pdf)
         if mode != .read{pdf.clearSelection();focus=[]}
     }
-    func highlight(){
+    func highlight(_ tool:MarkupMode = .highlight){
         let parts=pieces(pdf.currentSelection,doc)
-        if parts.isEmpty{changeTool(.highlight)}
-        else{mark(parts,"");mode = .read}
+        if parts.isEmpty{changeTool(tool)}
+        else{mark(parts,"",underline:tool == .underline);mode = .read}
     }
     func finishSelection(){
         let a=pieces(pdf.currentSelection,doc)
         guard !a.isEmpty else{return}
-        if mode == .highlight {mark(a,"")}
+        if mode == .highlight || mode == .underline {mark(a,"",underline:mode == .underline)}
         else {focus=a;status=""}
     }
     func copyCitation(){
@@ -41,6 +41,7 @@ extension Book {
         fields[box.id]?.begin()
     }
     func deleteText(_ id:UUID){
+        if boxes.contains(where:{$0.id==id && !$0.text.isEmpty}) {checkpointMarkup()}
         fields.removeValue(forKey:id)?.removeFromSuperview()
         record.boxes=boxes.filter{$0.id != id}
         save()
@@ -66,7 +67,8 @@ extension Book {
         }
         for (id,v) in fields where !keep.contains(id){
             if v.currentEditor() != nil {window?.makeFirstResponder(pdf)}
-            fields.removeValue(forKey:id)?.removeFromSuperview()
+            if boxes.contains(where:{$0.id==id && !$0.text.isEmpty}) {checkpointMarkup()}
+        fields.removeValue(forKey:id)?.removeFromSuperview()
         }
     }
 }
@@ -125,7 +127,7 @@ final class PageField:NSTextField,NSTextFieldDelegate {
             b.record.boxes?[i].point=CGPoint(x:min(area.maxX,max(area.minX,origin.x+end.x-start.x)),y:min(area.maxY,max(area.minY,origin.y+end.y-start.y)))
             b.layoutText()
         }
-        if moved{b.save()}else{begin()}
+        if moved{var old=b.record;old.boxes?[i].point=origin;b.checkpointMarkup(old);b.save()}else{begin()}
     }
     func controlTextDidChange(_ obj:Notification){owner?.layoutText()}
     func control(_ control:NSControl,textView:NSTextView,doCommandBy selector:Selector)->Bool{
@@ -143,6 +145,12 @@ final class PageField:NSTextField,NSTextFieldDelegate {
         guard editing,let b=owner,let i=b.boxes.firstIndex(where:{$0.id==id}) else{return}
         editing=false;backgroundColor=NSColor.white.withAlphaComponent(0.94);layer?.borderWidth=0
         if stringValue.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty{b.deleteText(id)}
-        else{b.record.boxes?[i].text=stringValue;b.layoutText();b.save()}
+        else{
+            if b.boxes[i].text != stringValue {
+                var old=b.record
+                if b.boxes[i].text.isEmpty {old.boxes?.remove(at:i)}
+                b.checkpointMarkup(old)
+            }
+            b.record.boxes?[i].text=stringValue;b.layoutText();b.save()}
     }
 }
