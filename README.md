@@ -2,6 +2,8 @@
 <h1 align="center">Wisp</h1>
 <p align="center">A lightweight PDF reader for people and their AI agents.</p>
 
+![Wisp for Mac, a 548 KiB download. Design by subtraction with Highlight, Underline, Add Text and one AI sidebar showing a local test reply matched to two quotes on page 7.](docs/images/Wisp-X-subtraction.png)
+
 ## A 548 KiB download for Mac
 
 | Download | Unpacked app files | Launch to first page capture |
