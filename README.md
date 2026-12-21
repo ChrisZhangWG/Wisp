@@ -1,23 +1,37 @@
 <p align="center"><img src="docs/images/icon.png" width="72" alt=""></p>
 <h1 align="center">Folio</h1>
-<p align="center"><strong>A lightweight PDF reader for people and their AI agents.</strong></p>
-<p align="center">Native Mac app · 894 KiB download · Read and annotate offline</p>
-<p align="center"><a href="https://github.com/ChrisZhangWG/Folio/releases/download/v0.4.0/Folio-0.4.0-arm64.zip">Download for Apple silicon</a> · <a href="docs/guide.md#build-from-source">Build from source</a> · <a href="docs/agents.md">Connect an agent</a></p>
+<p align="center">A lightweight PDF reader for people and their AI agents.</p>
 
-## Go from an AI answer to the exact sentence
+## Under 1 MiB to download
 
-Select passages across papers and ask one question. Click a matched quote to highlight it on the original page. Press ⌘[ to pick up where you left off.
+| Download | Unpacked app files | First page visible |
+| :---: | :---: | :---: |
+| **894 KiB** | **2.14 MiB** | **0.82 s** |
 
-![Folio highlights the June figure on page 1 beside an answer citing both June and December](docs/images/daylight.jpg)
+Folio uses the PDF engine built into macOS. Read and annotate offline, with no account, browser runtime or background service.
 
-*The example uses a local test reply. Folio matched both quotes to the PDF. For live chat, [connect your own DeepSeek key](docs/guide.md#connect-deepseek).*
+[Download Folio 0.4.0](https://github.com/ChrisZhangWG/Folio/releases/download/v0.4.0/Folio-0.4.0-arm64.zip) · Apple silicon · macOS 14+ · [Build from source](docs/guide.md#build-from-source)
 
-## Your agent suggests. You choose what to keep.
+*First page captured on a 12-page PDF. Median of six launches on an M1 MacBook Air. [Measurements and method](docs/benchmarks.md)*
 
-Give your agent one PDF through [CLI or MCP](docs/agents.md). Check its suggestions beside the source, dismiss any you disagree with, then apply the rest. One ⌘Z undoes the batch. Your PDF stays untouched.
+## Three tools to mark up a page
 
-![Folio shows three proposed annotations next to the December chart, ready to review](docs/images/agent-review.jpg)
+Highlight a finding (⌘K), underline a caveat (⌘U) or add text in the margin (⌘T). Folio saves your marks separately and leaves the PDF untouched.
 
-[0.82 s to the first page](docs/benchmarks.md) · Median of six launches on an M1 MacBook Air with the 12-page ResNet paper.
+![A question above three charts, a highlighted finding in the caption and a blue underline in the left column](docs/images/three-tools.jpg)
 
-macOS 14+ · Ad hoc signed, unnotarized · [User guide](docs/guide.md) · [Release notes](https://github.com/ChrisZhangWG/Folio/releases/latest) · [Report an issue](https://github.com/ChrisZhangWG/Folio/issues)
+For reading, you get tabs, a table of contents, search, page navigation, zoom and automatic position restore. Revisit marks in Notes. Use Copy Citation to include the page number with a quote.
+
+## Ask AI. Check the quote.
+
+> Does 400× mean 400× as many masks per image?
+
+The paper reports 400× as many masks in total, but only 36× as many per image. Click a quote to see the sentence highlighted on the page. Press ⌘[ to return.
+
+![Folio shows two matched quotes beside the charts on page 7 and highlights the per-image figure in the paper](docs/images/check-the-quote.jpg)
+
+[Connect your own DeepSeek key](docs/guide.md#connect-deepseek). Select passages, add comments and review the text before sending. Ask follow-ups in the same chat.
+
+*This example uses a local test reply. Folio matched both quotes to page 7 of a published paper.*
+
+[User guide](docs/guide.md) · [CLI and MCP](docs/agents.md) · [Release notes](https://github.com/ChrisZhangWG/Folio/releases/latest) · [Report an issue](https://github.com/ChrisZhangWG/Folio/issues)

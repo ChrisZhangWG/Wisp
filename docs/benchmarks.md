@@ -5,8 +5,18 @@ Apple M1 MacBook Air, 16 GB, macOS 27.3 (26C62), built-in display. Optimized arm
 | What was measured | Result |
 | --- | --- |
 | Release ZIP | 915,153 bytes (894 KiB rounded) |
+| Uncompressed app files | 2,239,337 bytes (2.14 MiB rounded) |
 | Launch request to captured first page | 0.82 s median, 6 fresh processes |
 | CLI quote verification, including process startup and exit | 98.1 ms median, 7 fresh processes |
+
+## Package size
+
+These sizes measure the release archive and the sum of its uncompressed file sizes. Neither measures RAM use. To verify the [release](https://github.com/ChrisZhangWG/Folio/releases/tag/v0.4.0), run these commands in the download folder on macOS.
+
+```sh
+stat -f %z Folio-0.4.0-arm64.zip
+unzip -l Folio-0.4.0-arm64.zip
+```
 
 ## First page
 

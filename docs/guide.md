@@ -12,7 +12,7 @@ Select a claim and click Ask. Add a comment to explain what you want to check. S
 
 Click a matched quote to see the source. Press ⌘[ to return within the document. Folio checks whether the text appears on the stated page. A match alone cannot establish that the evidence supports the answer. Ambiguous matches have no jump link.
 
-The [README](../README.md) shows an original two-page exercise about day length. The chat response came from a local test server. Folio matched both quotes against the PDF. The agent screenshot shows three suggestions created with the CLI. The distributed app has no simulated answer mode. Live DeepSeek responses have not been independently tested for this release.
+The [README](../README.md) shows pages 12 and 7 of a published research paper. A local test server supplied the example answer. Folio matched both quotes to the text on page 7. The distributed app has no simulated answer mode. Live DeepSeek responses have not been independently tested for this release.
 
 ## Connect DeepSeek
 
