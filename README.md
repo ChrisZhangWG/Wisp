@@ -22,6 +22,12 @@ Highlight a finding (⌘K), underline a caveat (⌘U) or add text in the margin 
 
 For reading, you get tabs, a table of contents, search, page navigation, zoom and automatic position restore. Revisit marks in Notes. Use Copy Citation to include the page number with a quote.
 
+### Left sidebar · 0.5.2 development preview
+
+Browse thumbnails, jump to a section or bookmark a page. Toggle navigation and chat independently. The sidebar shown here is not included in the 0.4.0 download.
+
+![The left sidebar shows pages 6–8 with page 7 selected and bookmarked beside the full-size charts](docs/images/navigation-preview.jpg)
+
 ## Ask AI. Check the quote.
 
 > Does 400× mean 400× as many masks per image?
