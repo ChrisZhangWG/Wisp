@@ -136,7 +136,7 @@ final class AgentSession {
                 tool("get_page","Extract a page's text, numbered from 1",["page"]),
                 tool("search","Find up to 50 matching pages with excerpts",["query"]),
                 tool("verify_quote","Check whether a quote matches exactly one passage",["page","quote"]),
-                tool("get_annotations","Read saved local Folio annotations for this PDF"),
+                tool("get_annotations","Read saved local Wisp annotations for this PDF"),
                 tool("highlight","Propose a highlight for user review",["page","quote"],["color","note"]),
                 tool("underline","Propose an underline for user review",["page","quote"],["color","note"]),
                 tool("add_text","Propose a text box below a quotation for review",["page","quote","note"]),
@@ -192,7 +192,7 @@ final class AgentSession {
                 guard items.count<50 else{throw Problem("Review pending marks first.")}
                 items.append(item);try queue.write(items)
             }
-            return ["pending":items.count,"quote":part.text,"next":"Markup → Review Agent Markup… in Folio"]
+            return ["pending":items.count,"quote":part.text,"next":"Markup → Review Agent Markup… in Wisp"]
             }
         }
     }
@@ -206,7 +206,7 @@ final class AgentSession {
         switch req["method"] as? String{
         case "initialize":
             let version=params["protocolVersion"] as? String ?? ""
-            out["result"]=["protocolVersion":["2024-11-05","2025-03-26","2025-06-18","2025-11-25"].contains(version) ? version:"2025-06-18","capabilities":["tools":JSON()],"serverInfo":["name":"folio","version":"0.4.0"]] as JSON
+            out["result"]=["protocolVersion":["2024-11-05","2025-03-26","2025-06-18","2025-11-25"].contains(version) ? version:"2025-06-18","capabilities":["tools":JSON()],"serverInfo":["name":"wisp","version":"0.4.1"]] as JSON
         case "ping":out["result"]=JSON()
         case "tools/list":out["result"]=["tools":Self.tools]
         case "tools/call":
@@ -221,7 +221,7 @@ final class AgentSession {
     static func run(_ mode:String)->Never{
         do {
             let args=CommandLine.arguments
-            if mode=="--help"{print("Folio --cli FILE.pdf TOOL [JSON] | --mcp FILE.pdf\n"+encoded(tools));exit(0)}
+            if mode=="--help"{print("Wisp --cli FILE.pdf TOOL [JSON] | --mcp FILE.pdf\n"+encoded(tools));exit(0)}
             guard mode=="--mcp" ? args.count==3 : (4...5).contains(args.count) else{throw Problem("See --help for usage.")}
             let session=try AgentSession(URL(fileURLWithPath:args[2]))
             if mode=="--mcp" {

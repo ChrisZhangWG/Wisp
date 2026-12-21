@@ -1,7 +1,7 @@
 import SwiftUI
 import PDFKit
 
-let testing=ProcessInfo.processInfo.environment["FOLIO_TEST"]
+let testing=ProcessInfo.processInfo.environment["WISP_TEST"] ?? ProcessInfo.processInfo.environment["FOLIO_TEST"]
 let jade=Color(red:0.06,green:0.42,blue:0.37)
 func clean(_ s:String)->String{s.split(whereSeparator:{$0.isWhitespace}).joined(separator:" ")}
 enum Panel {case review,ask,search,outline,notes,settings}

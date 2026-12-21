@@ -24,7 +24,7 @@ final class TextRenderer {
     private var active = [ObjectIdentifier: SharpText]()
     private let hidden = NSHashTable<PDFAnnotation>.weakObjects()
     private var updating = false
-    // Only imported appearances are handled here. Folio's own highlight
+    // Only imported appearances are handled here. Wisp's own highlight
     // additions do not invalidate this short-lived index.
     private var visible = [ObjectIdentifier: [PDFAnnotation]]()
 

@@ -1,12 +1,12 @@
 """Run with python3 Tests/agent.py /path/to/ResNet.pdf (arXiv 1512.03385)."""
 import hashlib, json, os, pathlib, subprocess, sys, tempfile, statistics, time
 pdf = pathlib.Path(sys.argv[1]).resolve()
-binary = pathlib.Path(__file__).resolve().parents[1] / 'Folio.app/Contents/MacOS/Folio'
+binary = pathlib.Path(__file__).resolve().parents[1] / 'Wisp.app/Contents/MacOS/Wisp'
 digest = lambda: hashlib.sha256(pdf.read_bytes()).hexdigest()
 before = digest()
 print('PDF SHA256', before)
 with tempfile.TemporaryDirectory() as tmp:
-    env = dict(os.environ, FOLIO_TEST=tmp)
+    env = dict(os.environ, WISP_TEST=tmp)
     server = subprocess.Popen([binary, '--mcp', pdf], env=env, stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE, text=True)
     def rpc(method, params=None, ident=1):

@@ -12,7 +12,7 @@ final class Typography:ObservableObject {
     private var cache=[String:NSFont]()
     init(){
         if let path=testing{
-            defaults=UserDefaults(suiteName:"local.Folio.test."+digest(path))!
+            defaults=UserDefaults(suiteName:"local.Wisp.test."+digest(path))!
         }else{defaults = .standard}
         latin=defaults.string(forKey:"romanFace") ?? Self.roman
         chinese=defaults.string(forKey:"hanFace") ?? Self.han

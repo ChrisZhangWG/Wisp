@@ -1,22 +1,22 @@
 <p align="center"><img src="docs/images/icon.png" width="72" alt=""></p>
-<h1 align="center">Folio</h1>
+<h1 align="center">Wisp</h1>
 <p align="center">A lightweight PDF reader for people and their AI agents.</p>
 
-## Under 1 MiB to download
+## A 548 KiB download for Mac
 
-| Download | Unpacked app files | First page visible |
+| Download | Unpacked app files | Launch to first page capture |
 | :---: | :---: | :---: |
-| **894 KiB** | **2.14 MiB** | **0.82 s** |
+| **548 KiB** | **1.81 MiB** | **2.37 s** |
 
-Folio uses the PDF engine built into macOS. Read and annotate offline, with no account, browser runtime or background service.
+Wisp uses the PDF engine built into macOS. Read and annotate offline, with no account, browser runtime or background service.
 
-[Download Folio 0.4.0](https://github.com/ChrisZhangWG/Folio/releases/download/v0.4.0/Folio-0.4.0-arm64.zip) · Apple silicon · macOS 14+ · [Build from source](docs/guide.md#build-from-source)
+[Download Wisp 0.4.1](https://github.com/ChrisZhangWG/Wisp/releases/download/v0.4.1/Wisp-0.4.1-arm64.zip) · Apple silicon · macOS 14+ · [Build from source](docs/guide.md#build-from-source)
 
 *First page captured on a 12-page PDF. Median of six launches on an M1 MacBook Air. [Measurements and method](docs/benchmarks.md)*
 
 ## Three tools to mark up a page
 
-Highlight a finding (⌘K), underline a caveat (⌘U) or add text in the margin (⌘T). Folio saves your marks separately and leaves the PDF untouched.
+Highlight a finding (⌘K), underline a caveat (⌘U) or add text in the margin (⌘T). Wisp saves your marks separately and leaves the PDF untouched.
 
 ![A question above three charts, a highlighted finding in the caption and a blue underline in the left column](docs/images/three-tools.jpg)
 
@@ -24,7 +24,7 @@ For reading, you get tabs, a table of contents, search, page navigation, zoom an
 
 ### Left sidebar · 0.5.2 development preview
 
-Browse thumbnails, jump to a section or bookmark a page. Toggle navigation and chat independently. The sidebar shown here is not included in the 0.4.0 download.
+Browse thumbnails, jump to a section or bookmark a page. Toggle navigation and chat independently. The sidebar shown here is not included in the 0.4.1 download.
 
 ![The left sidebar shows pages 6–8 with page 7 selected and bookmarked beside the full-size charts](docs/images/navigation-preview.jpg)
 
@@ -34,10 +34,10 @@ Browse thumbnails, jump to a section or bookmark a page. Toggle navigation and c
 
 The paper reports 400× as many masks in total, but only 36× as many per image. Click a quote to see the sentence highlighted on the page. Press ⌘[ to return.
 
-![Folio shows two matched quotes beside the charts on page 7 and highlights the per-image figure in the paper](docs/images/check-the-quote.jpg)
+![Wisp shows two matched quotes beside the charts on page 7 and highlights the per-image figure in the paper](docs/images/check-the-quote.jpg)
 
 [Connect your own DeepSeek key](docs/guide.md#connect-deepseek). Select passages, add comments and review the text before sending. Ask follow-ups in the same chat.
 
-*This example uses a local test reply. Folio matched both quotes to page 7 of a published paper.*
+*This example uses a local test reply. Wisp matched both quotes to page 7 of a published paper.*
 
-[User guide](docs/guide.md) · [CLI and MCP](docs/agents.md) · [Release notes](https://github.com/ChrisZhangWG/Folio/releases/latest) · [Report an issue](https://github.com/ChrisZhangWG/Folio/issues)
+[User guide](docs/guide.md) · [CLI and MCP](docs/agents.md) · [Release notes](https://github.com/ChrisZhangWG/Wisp/releases/latest) · [Report an issue](https://github.com/ChrisZhangWG/Wisp/issues)

@@ -5,8 +5,8 @@ struct Welcome:View{
     @ObservedObject var type=Typography.shared
     var body:some View{
         VStack(alignment:.leading,spacing:20){
-            Image(systemName:"book.pages").font(.system(size:44)).foregroundStyle(jade)
-            Text("Folio").font(type.ui(52,true))
+            Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 80, height: 80).padding(.leading, -8)
+            Text("Wisp").font(type.ui(52,true))
             Text("A lightweight PDF reader for people and their AI agents.").font(type.ui(20))
             HStack(spacing:14){
                 Button("Open PDF   ⌘O"){app.choose()}.buttonStyle(.borderedProminent).tint(jade)
@@ -30,8 +30,8 @@ class Delegate:NSObject,NSApplicationDelegate,NSWindowDelegate {
             let i=m.addItem(withTitle:t,action:NSSelectorFromString(sel),keyEquivalent:k)
             if sel=="command:"{i.target=self}
         }
-        let a=menu("Folio")
-        add(a,"Reading Fonts…",",","command:");add(a,"DeepSeek Settings","","command:");add(a,"Hide Folio","h","hide:");add(a,"Quit Folio","q","terminate:")
+        let a=menu("Wisp")
+        add(a,"Reading Fonts…",",","command:");add(a,"DeepSeek Settings","","command:");add(a,"Hide Wisp","h","hide:");add(a,"Quit Wisp","q","terminate:")
         let f=menu("File");add(f,"Open…","o","command:");add(f,"Close Tab","w","performClose:")
         let e=menu("Edit")
         for (n,k,s) in [("Undo","z","undo:"),("Redo","Z","redo:"),("Cut","x","cut:"),("Copy","c","copy:"),("Paste","v","paste:"),("Select All","a","selectAll:")]{add(e,n,k,s)}
@@ -72,14 +72,14 @@ class Delegate:NSObject,NSApplicationDelegate,NSWindowDelegate {
     func fonts(){
         if fontWindow==nil{
             let w=makeWindow(530,590)
-            w.title="Folio · Fonts";w.minSize=CGSize(width:480,height:510)
+            w.title="Wisp · Fonts";w.minSize=CGSize(width:480,height:510)
             w.contentView=NSHostingView(rootView:FontChooser());fontWindow=w
         }
         show(fontWindow!)
     }
     func home(){
         if welcome==nil{
-            let w=makeWindow(680,460);w.title="Folio";w.contentView=NSHostingView(rootView:Welcome());welcome=w
+            let w=makeWindow(680,460);w.title="Wisp";w.contentView=NSHostingView(rootView:Welcome());welcome=w
         }
         show(welcome!)
     }
@@ -110,7 +110,7 @@ class Delegate:NSObject,NSApplicationDelegate,NSWindowDelegate {
         welcome?.close()
         let parent=current?.window
         let b=Book(u,doc),w=makeWindow(1150,766)
-        w.tabbingMode = .preferred;w.tabbingIdentifier="FolioReader"
+        w.tabbingMode = .preferred;w.tabbingIdentifier="WispReader"
         w.title=u.lastPathComponent;w.representedURL=u;w.minSize=CGSize(width:795,height:520)
         books[w]=b;b.window=w
         let host=NSHostingView(rootView:Reader(b:b));host.sizingOptions=[]

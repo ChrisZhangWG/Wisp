@@ -2,12 +2,12 @@ import Cocoa
 func pause(_ n:Double){Thread.sleep(forTimeInterval:n)}
 guard CommandLine.arguments.count==2 else{print("Usage: first FILE.pdf");exit(1)}
 try FileManager.default.createDirectory(atPath:"Results",withIntermediateDirectories:true)
-let app=URL(fileURLWithPath:"Folio.app")
+let app=URL(fileURLWithPath:"Wisp.app")
 let urls=[URL(fileURLWithPath:CommandLine.arguments[1])]
 let cfg=NSWorkspace.OpenConfiguration()
 cfg.activates=false;cfg.createsNewApplicationInstance=true;cfg.addsToRecentItems=false
 cfg.arguments=["-NSQuitAlwaysKeepsWindows","NO","-ApplePersistenceIgnoreState","YES","-AppleWindowTabbingMode","always"]
-cfg.environment=ProcessInfo.processInfo.environment.merging(["FOLIO_TEST":FileManager.default.currentDirectoryPath+"/Results/bench-\(UUID())"]){$1}
+cfg.environment=ProcessInfo.processInfo.environment.merging(["WISP_TEST":FileManager.default.currentDirectoryPath+"/Results/bench-\(UUID())"]){$1}
 let start=ProcessInfo.processInfo.systemUptime
 func now()->Double{ProcessInfo.processInfo.systemUptime-start}
 var running:NSRunningApplication?
