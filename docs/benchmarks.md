@@ -1,4 +1,6 @@
-# Wisp 0.4.1 measurements
+# Wisp measurements
+
+## Public release 0.4.1
 
 Apple M1 MacBook Air, 16 GB, macOS 27.3 (26C62), Optimized arm64 build. Sample PDF [Deep Residual Learning for Image Recognition](https://arxiv.org/abs/1512.03385), 12 pages, 819,383 bytes, SHA-256 `1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a`.
 
@@ -46,3 +48,18 @@ for i in 1 2 3 4 5 6; do Results/first Results/ResNet.pdf; sleep 1; done
 ```
 
 No comparison with Preview or another reader was made for this release.
+
+## Scrolling memory
+
+The experimental Wisp 0.5.5 build 14 used less memory than macOS Preview 11.0 (1147.3.4) on both papers. The 548 KiB download is a different version, Wisp 0.4.1.
+
+| Paper | Wisp mean RSS | Preview mean RSS | Reduction |
+| --- | ---: | ---: | ---: |
+| [Segment Anything](https://arxiv.org/abs/2304.02643) · 30 pages | 195.1 MiB | 371.5 MiB | 47.5% |
+| [Deep Residual Learning](https://arxiv.org/abs/1512.03385) · 12 pages | 152.9 MiB | 195.6 MiB | 21.8% |
+
+Each value is the mean of 120 resident memory samples during four seconds of scrolling. RSS includes shared memory. The reduction is one minus the Wisp mean divided by the Preview mean, calculated before rounding. [Download the four sample series in KiB](scrolling-memory.csv).
+
+Both apps ran on the same 16 GB M1 MacBook Air with macOS 27.3 (26C62). Each opened a fresh copy of the same PDF on the built-in Retina display with thumbnails visible, a 910 × 680 pt scroll area and a 1,334 px paper width. Accessibility controls moved the scrollbar from the top to 55%. Start and end screenshots confirmed the page size and location.
+
+Each app ran once per paper in separate sessions, with Preview measured first. Cache state and background activity may differ. These results describe only the tested documents and builds. During scrolling, Wisp used 2.2% more CPU time on Segment Anything and 14.6% more on Deep Residual Learning.

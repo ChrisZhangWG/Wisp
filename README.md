@@ -4,7 +4,14 @@
 
 ![Wisp for Mac, a 548 KiB download. Design by subtraction with Highlight, Underline, Add Text and one AI sidebar showing a local test reply matched to two quotes on page 7.](docs/images/Wisp-X-subtraction.png)
 
-## A 548 KiB download for Mac
+## Lightweight
+
+[Download Wisp 0.4.1](https://github.com/ChrisZhangWG/Wisp/releases/download/v0.4.1/Wisp-0.4.1-arm64.zip) · 548 KiB · Apple silicon · macOS 14+ · [Build from source](docs/guide.md#build-from-source)
+
+In two scrolling tests, the experimental 0.5.5 build used [up to 47.5% less memory than macOS Preview](docs/benchmarks.md#scrolling-memory). The public 0.4.1 download was not tested against Preview.
+
+<details>
+<summary>Wisp 0.4.1 size and launch time</summary>
 
 | Download | Unpacked app files | Launch to first page capture |
 | :---: | :---: | :---: |
@@ -12,11 +19,13 @@
 
 Wisp uses the PDF engine built into macOS. Read and annotate offline, with no account, browser runtime or background service.
 
-[Download Wisp 0.4.1](https://github.com/ChrisZhangWG/Wisp/releases/download/v0.4.1/Wisp-0.4.1-arm64.zip) · Apple silicon · macOS 14+ · [Build from source](docs/guide.md#build-from-source)
-
 *First page captured on a 12-page PDF. Median of six launches on an M1 MacBook Air. [Measurements and method](docs/benchmarks.md)*
 
-## Three tools to mark up a page
+</details>
+
+## Design by subtraction
+
+Three annotation tools. One AI sidebar.
 
 Highlight a finding (⌘K), underline a caveat (⌘U) or add text in the margin (⌘T). Wisp saves your marks separately and leaves the PDF untouched.
 
@@ -30,7 +39,7 @@ Browse thumbnails, jump to a section or bookmark a page. Toggle navigation and c
 
 ![The left sidebar shows pages 6–8 with page 7 selected and bookmarked beside the full-size charts](docs/images/navigation-preview.jpg)
 
-## Ask AI. Check the quote.
+### Ask AI. Check the quote.
 
 > Does 400× mean 400× as many masks per image?
 
